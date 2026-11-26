@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite database (auto-initialized on startup)
+*.db
+*.sqlite3
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/

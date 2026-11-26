@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Task Manager</h1>
+      <div class="stats" id="stats">Loading...</div>
+    </header>
+
+    <div class="alert" id="errorBox" role="alert"></div>
+
+    <section class="card">
+      <form id="createForm" class="form-grid">
+        <div>
+          <label for="titleInput">Task Title (5–100 characters)</label>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="e.g., Review backend API endpoints"
+            minlength="5"
+            maxlength="100"
+            required
+          />
+        </div>
+        <div>
+          <label for="descInput">Description (optional)</label>
+          <textarea
+            id="descInput"
+            placeholder="Add details or notes..."
+            maxlength="1000"
+          ></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="createBtn">Add Task</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <button class="btn-secondary btn-sm" id="refreshBtn">Refresh</button>
+    </div>
+
+    <section class="task-list" id="taskList"></section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

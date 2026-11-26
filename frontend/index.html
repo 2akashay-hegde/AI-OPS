@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✓</div>
+        <div>
+          <h1>Smart Task Manager</h1>
+          <p class="subtitle">Plan, track, and finish what matters</p>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statsText">Loading...</span>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-label="Task completion progress">
+      <div class="progress-meta">
+        <span class="progress-label">Completion Progress</span>
+        <span class="progress-value" id="progressText">0% complete</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <div class="alert" id="errorBox" role="alert"></div>
+
+    <section class="card composer-card">
+      <form id="createForm" class="form-grid">
+        <div class="field">
+          <div class="label-row">
+            <label for="titleInput">New Task</label>
+            <span class="field-hint">5–100 characters</span>
+          </div>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="What needs to be done? (e.g., Review backend API endpoints)"
+            minlength="5"
+            maxlength="100"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="descInput">Notes <span class="optional-tag">(optional)</span></label>
+          <textarea
+            id="descInput"
+            placeholder="Add context, links, or acceptance criteria..."
+            maxlength="1000"
+          ></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="createBtn">Add Task</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">
+          All <span class="filter-count" id="countAll">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="active">
+          Active <span class="filter-count" id="countActive">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="completed">
+          Completed <span class="filter-count" id="countCompleted">0</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-secondary btn-sm" id="refreshBtn" title="Refresh tasks">Refresh</button>
+    </div>
+
+    <section class="task-list" id="taskList"></section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
